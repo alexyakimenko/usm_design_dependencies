@@ -19,7 +19,7 @@ public class Player {
 
     @Override
     public String toString() {
-        return "MyData{id=%d, name='%s', value=%.2f}".formatted(id, name, health);
+        return "Player{id=%d, name='%s', value=%.2f}".formatted(id, name, health);
     }
 }
 
