@@ -15,8 +15,6 @@ public class Player {
     public String getName() { return name; }
     public double getHealth() { return health; }
 
-    public void setHealth(double health) { this.health = health; }
-
     @Override
     public String toString() {
         return "Player{id=%d, name='%s', value=%.2f}".formatted(id, name, health);
