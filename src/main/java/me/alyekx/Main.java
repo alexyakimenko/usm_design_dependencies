@@ -23,12 +23,11 @@ public class Main {
         PipelineService<Player> service = new PipelineService<>(
                 readerFactory.fromFile(Path.of("data.txt")),
                 writerFactory.create(new JsonFormat())
-        );
+        )
+                .addTransformer(new UpperCaseName())
+                .withSorter(new SortById());
 
-        service.addTransformer(new UpperCaseName());
-        service.withSorter(new SortById());
 
         service.execute();
-
     }
 }

@@ -14,8 +14,8 @@ public class WriterFactoryImpl implements WriterFactory {
     @Override
     public SourceWriter<Player> create(OutputFormat format) {
         return switch (format) {
-            case JsonFormat f -> new JsonSourceWriter(Path.of("out.json"));
-            case TextFormat f -> new TextSourceWriter(Path.of("out.txt"));
+            case JsonFormat ignored -> new JsonSourceWriter(Path.of("out.json"));
+            case TextFormat ignored -> new TextSourceWriter(Path.of("out.txt"));
         };
     }
 }
