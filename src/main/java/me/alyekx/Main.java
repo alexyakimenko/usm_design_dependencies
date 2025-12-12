@@ -6,6 +6,8 @@ import me.alyekx.factory.ReaderFactory;
 import me.alyekx.factory.WriterFactory;
 import me.alyekx.format.JsonFormat;
 import me.alyekx.model.Player;
+import me.alyekx.processing.SortById;
+import me.alyekx.processing.UpperCaseName;
 import me.alyekx.services.PipelineService;
 
 import java.nio.file.Path;
@@ -22,6 +24,9 @@ public class Main {
                 readerFactory.fromFile(Path.of("data.txt")),
                 writerFactory.create(new JsonFormat())
         );
+
+        service.addTransformer(new UpperCaseName());
+        service.withSorter(new SortById());
 
         service.execute();
 
